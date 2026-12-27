@@ -1,0 +1,15 @@
+export const PRODUCT_ID = "net-jabiru-dir";
+export const BRAND_NAME = "NetJabiru";
+export const BRAND_MONOGRAM = "NJ";
+export const PROD_HOST = "netjabiru.windseed.app";
+export const PROD_ORIGIN = `https://${PROD_HOST}`;
+export const DEV_HOST = "netjabiru-dev.windseed.app";
+export const DEV_ORIGIN = `https://${DEV_HOST}`;
+export const SESSION_COOKIE = "nj_session";
+export const VERIFIED_DATE = "2026-12-27";
+export const PRO_PRICE_USD = 12;
+export const FEATURED_PRICE_USD = 29;
+export const REVIEW_PRICE_USD = 29;
+export const SPONSOR_PRICE_USD = 199;
+export const GA4_ID = "G-D0F967B0J6";
+export const CLARITY_ID = "u2l4c8b13r";

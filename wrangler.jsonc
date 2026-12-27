@@ -1,0 +1,93 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "net-jabiru-dir",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": false,
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "triggers": {
+    "crons": [
+      "50 17 * * *"
+    ]
+  },
+  "env": {
+    "dev": {
+      "name": "net-jabiru-dir-dev",
+      "triggers": {
+        "crons": []
+      },
+      "routes": [
+        {
+          "pattern": "netjabiru-dev.windseed.app/*",
+          "zone_name": "windseed.app"
+        }
+      ],
+      "vars": {
+        "WINDSEED_ACCOUNT_ORIGIN": "https://dev.windseed.app",
+        "SITE_STAGE": "dev",
+        "INDEXNOW_KEY": "841839c7d81a50b35aa85cd1077d9efb"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "net-jabiru-dir-db-dev",
+          "database_id": "6d4ca615-8422-4b34-afb1-b8322c8bbd2b",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "services": [
+        {
+          "binding": "WINDSEED_AUTH",
+          "service": "windseed-app-dev"
+        }
+      ]
+    },
+    "prod": {
+      "name": "net-jabiru-dir",
+      "triggers": {
+        "crons": [
+          "50 17 * * *"
+        ]
+      },
+      "routes": [
+        {
+          "pattern": "netjabiru.windseed.app/*",
+          "zone_name": "windseed.app"
+        },
+        {
+          "pattern": "netjabiru-dev.windseed.app/*",
+          "zone_name": "windseed.app"
+        }
+      ],
+      "vars": {
+        "WINDSEED_ACCOUNT_ORIGIN": "https://windseed.app",
+        "SITE_STAGE": "prod",
+        "INDEXNOW_KEY": "841839c7d81a50b35aa85cd1077d9efb"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "net-jabiru-dir-db",
+          "database_id": "b54baece-3cf8-411c-8abe-6e7c9f8cdd38",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "services": [
+        {
+          "binding": "WINDSEED_AUTH",
+          "service": "windseed-app"
+        }
+      ]
+    }
+  }
+}
